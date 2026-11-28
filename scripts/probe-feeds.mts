@@ -65,5 +65,5 @@ for (const r of rows) {
 const failed = rows.filter((r) => !r.ok || r.recent === 0);
 if (failed.length) {
   console.log(`\n${failed.length} problem(s): ${failed.map((r) => `${r.id} (${r.error || 'no items in last 3d'})`).join(', ')}`);
-  if (onlyNew if (onlyNew && failed.some((r) => !r.ok)) process.exit(1);if (onlyNew && failed.some((r) => !r.ok)) process.exit(1); failed.some((r) => !r.ok)) { console.log("PROBE_FAILED"); process.exit(1); }
+  if (onlyNew && failed.some((r) => !r.ok)) process.exit(1);
 }
