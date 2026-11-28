@@ -10,8 +10,9 @@ import { SOURCES } from '../src/core/feeds.ts';
 import Parser from 'rss-parser';
 
 const NEW_IDS = new Set([
-  'kan', 'n12', 'walla', 'haaretz-he', 'themarker', 'ynet-health', 'kikar', 'israelhayom',
-  'haaretz-en', 'jns', 'dw-en', 'almonitor', 'aljazeera', 'ars', 'bbc-health',
+  'aeon', 'psyche', 'bigthink', 'bbc-science', 'mongabay', 'marginalian', 'nieman', 'atlas', 'guardian-food',
+  'ynet-culture', 'ynet-pnai', 'walla-food', 'haaretz-culture', 'haaretz-books', 'haaretz-science',
+  'the7eye', 'alaxon', 'zavit',
 ]);
 
 const onlyNew = process.argv.includes('--new');

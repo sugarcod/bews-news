@@ -101,8 +101,8 @@ export const DICTS: Record<UiLang, Dict> = { en, ru };
 export type TKey = keyof Dict;
 
 const TOPIC_NAMES: Record<UiLang, Record<Topic, string>> = {
-  en: { Politics: 'Politics', Economy: 'Economy', Tech: 'Tech', Security: 'Security', Health: 'Health', Culture: 'Culture', World: 'World', General: 'General' },
-  ru: { Politics: 'Политика', Economy: 'Экономика', Tech: 'Технологии', Security: 'Безопасность', Health: 'Здоровье', Culture: 'Культура', World: 'Мир', General: 'Разное' },
+  en: { Politics: 'Politics', Economy: 'Economy', Tech: 'Tech', Security: 'Security', Health: 'Health', Science: 'Science', Culture: 'Culture', Books: 'Books', Food: 'Food', Nature: 'Nature', Lifestyle: 'Lifestyle', Philosophy: 'Philosophy', Media: 'Media', World: 'World', General: 'General' },
+  ru: { Politics: 'Политика', Economy: 'Экономика', Tech: 'Технологии', Security: 'Безопасность', Health: 'Здоровье', Science: 'Наука', Culture: 'Культура', Books: 'Книги', Food: 'Кухня', Nature: 'Природа', Lifestyle: 'Жизнь', Philosophy: 'Философия', Media: 'Медиа', World: 'Мир', General: 'Разное' },
 };
 
 const PLURALS: Record<UiLang, Record<'words' | 'sources' | 'results', string[]>> = {

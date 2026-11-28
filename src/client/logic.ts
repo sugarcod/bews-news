@@ -91,10 +91,14 @@ export function rankTop(list: ArticleSummary[]): Ranked {
     }
     related.set(a.id, rel);
   }
+  // Hard-news desks dominate volume; give life/culture/science stories a
+  // modest boost so the Top tab is not a politics-only list.
+  const NEWSY: ReadonlySet<string> = new Set(['Politics', 'Security', 'World']);
   const score = (a: ArticleSummary) => {
     const hours = (now - a.publishedAt) / 3600_000;
     const rel = new Set(related.get(a.id)!.map((r) => r.sourceId)).size;
-    return (1 + rel * 1.6 + (a.image ? 0.15 : 0)) / Math.pow(hours + 2, 0.75);
+    const diversity = NEWSY.has(a.topic) ? 1 : 1.35;
+    return ((1 + rel * 1.6 + (a.image ? 0.15 : 0)) * diversity) / Math.pow(hours + 2, 0.75);
   };
   const scored = pool.map((a) => ({ a, s: score(a) })).sort((x, y) => y.s - x.s);
 
@@ -113,7 +117,16 @@ export function rankTop(list: ArticleSummary[]): Ranked {
     // Bilingual wire: no more than two stories in a row in the same language
     // (when the other language is available), and no newsroom twice in a row.
     const streakLang = last && prev && last.lang === prev.lang ? last.lang : null;
-    let idx = remaining.findIndex((a) => (!last || a.sourceId !== last.sourceId) && (!streakLang || a.lang !== streakLang) && remaining.indexOf(a) < 12);
+    const newsyStreak = out.slice(-2).length === 2 && out.slice(-2).every((x) => NEWSY.has(x.topic));
+    let idx = remaining.findIndex((a, i) => {
+      if (i >= 12) return false;
+      if (last && a.sourceId === last.sourceId) return false;
+      if (streakLang && a.lang === streakLang) return false;
+      if (last && a.topic === last.topic && i < 8) return false;
+      if (newsyStreak && NEWSY.has(a.topic)) return false;
+      return true;
+    });
+    if (idx < 0) idx = remaining.findIndex((a, i) => i < 12 && (!last || a.sourceId !== last.sourceId) && (!newsyStreak || !NEWSY.has(a.topic)));
     if (idx < 0) idx = remaining.findIndex((a) => !last || a.sourceId !== last.sourceId);
     if (idx < 0) idx = 0;
     const [pick] = remaining.splice(idx, 1);
@@ -140,7 +153,14 @@ export const TOPIC_COLORS: Record<Topic, string> = {
   Tech: '#3D5FA8',
   Security: '#B4562B',
   Health: '#2C8C8C',
+  Science: '#1F6B8A',
   Culture: '#8A4FA0',
+  Books: '#7A4A2E',
+  Food: '#C45C2A',
+  Nature: '#3F7A3C',
+  Lifestyle: '#C46A7A',
+  Philosophy: '#5A4A8A',
+  Media: '#4A5A6A',
   World: '#5B6B7A',
   General: '#8C8378',
 };

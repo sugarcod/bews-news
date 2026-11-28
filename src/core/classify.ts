@@ -19,9 +19,37 @@ const RULES: Record<Exclude<Topic, 'General'>, { en: string[]; he: string[] }> =
     en: ['health', 'hospital', 'hospitals', 'medical', 'medicine', 'doctor', 'doctors', 'nurse', 'virus', 'disease', 'vaccine', 'vaccines', 'cancer', 'patients', 'patient', 'covid', 'measles', 'outbreak', 'drug', 'drugs', 'mental health', 'nhs', 'who', 'surgery', 'obesity'],
     he: ['בריאות', 'בית חולים', 'בתי חולים', 'רפוא', 'רופא', 'נגיף', 'מחל', 'חיסונ', 'סרטן', 'מטופל', 'חולים', 'קורונה', 'חצבת', 'תרופ', 'ניתוח', 'אחות'],
   },
+  Science: {
+    en: ['science', 'scientist', 'scientists', 'researchers', 'astronomy', 'physicist', 'physics', 'biology', 'chemistry', 'nasa', 'telescope', 'galaxy', 'particle', 'genetics', 'genome', 'evolution', 'archaeology', 'fossil', 'dinosaurs', 'quantum physics', 'space telescope', 'nobel', 'peer-reviewed', 'scientific'],
+    he: ['מדע', 'מדענ', 'מחקר', 'אסטרונומ', 'פיזיק', 'ביולוג', 'כימי', 'נאס"א', 'נאס״א', 'טלסקופ', 'גלקסי', 'גנטיק', 'אבולוצי', 'ארכיאולוג', 'מאובן', 'דינוזאור', 'חלל', 'זוכי נובל'],
+  },
   Culture: {
-    en: ['culture', 'film', 'films', 'movie', 'movies', 'music', 'art', 'arts', 'book', 'books', 'festival', 'celebrity', 'tv', 'television', 'eurovision', 'museum', 'singer', 'actor', 'actress', 'album', 'concert', 'oscar', 'oscars', 'netflix', 'theatre', 'theater', 'football', 'sport', 'sports', 'olympic', 'olympics', 'fashion'],
-    he: ['תרבות', 'סרט', 'מוזיק', 'אמנות', 'ספר ', 'פסטיבל', 'זמר', 'שחקן', 'שחקנית', 'מוזיאון', 'אירוויזיון', 'הופעה', 'אלבום', 'טלוויזי', 'תיאטרון', 'כדורגל', 'ספורט', 'אולימפי', 'אופנה', 'סלבס'],
+    en: ['culture', 'film', 'films', 'movie', 'movies', 'music', 'art', 'arts', 'festival', 'celebrity', 'tv', 'television', 'eurovision', 'museum', 'singer', 'actor', 'actress', 'album', 'concert', 'oscar', 'oscars', 'netflix', 'theatre', 'theater', 'football', 'sport', 'sports', 'olympic', 'olympics', 'exhibition', 'gallery', 'dance', 'ballet'],
+    he: ['תרבות', 'סרט', 'מוזיק', 'אמנות', 'פסטיבל', 'זמר', 'שחקן', 'שחקנית', 'מוזיאון', 'אירוויזיון', 'הופעה', 'אלבום', 'טלוויזי', 'תיאטרון', 'כדורגל', 'ספורט', 'אולימפי', 'תערוכ', 'גלרי', 'מחול', 'סלבס', 'בידור'],
+  },
+  Books: {
+    en: ['book', 'books', 'novel', 'novels', 'author', 'authors', 'literature', 'literary', 'poet', 'poetry', 'poem', 'publisher', 'publishing', 'bestseller', 'memoir', 'fiction', 'nonfiction', 'bookshelf', 'short story', 'essay collection'],
+    he: ['ספר ', 'ספרים', 'סופר ', 'סופרת', 'ספרות', 'שיר ', 'שירה', 'משורר', 'הוצאה לאור', 'רומן', 'נובלה', 'רב-מכר', 'רב מכר', 'ביקורת ספרים'],
+  },
+  Food: {
+    en: ['food', 'recipe', 'recipes', 'restaurant', 'restaurants', 'cooking', 'chef', 'chefs', 'cuisine', 'cookbook', 'baking', 'dinner', 'ingredient', 'ingredients', 'kitchen', 'menu', 'gastronomy', 'wine', 'coffee'],
+    he: ['אוכל', 'מתכון', 'מתכונ', 'מסעד', 'בישול', 'שף ', 'השף', 'מטבח', 'אפייה', 'אפיה', 'יין', 'קולינר', 'קינוח', 'מנה '],
+  },
+  Nature: {
+    en: ['climate', 'environment', 'environmental', 'wildlife', 'biodiversity', 'conservation', 'forest', 'forests', 'glacier', 'pollution', 'ecology', 'ecosystem', 'endangered', 'habitat', 'emissions', 'global warming', 'nature', 'species', 'ocean', 'reef', 'wildfire', 'deforestation'],
+    he: ['אקלים', 'סביב', 'טבע ', 'חיות בר', 'מגוון ביולוגי', 'שימור', 'יער', 'קרחון', 'זיהום', 'אקולוג', 'פליטות', 'התחממות', 'מינים בסכנת', 'שונית', 'שריפת יער', 'הכחדה'],
+  },
+  Lifestyle: {
+    en: ['lifestyle', 'travel', 'traveller', 'traveler', 'tourism', 'parenting', 'interior', 'design', 'wellbeing', 'wellness', 'psychology', 'relationship', 'relationships', 'dating', 'sleep', 'fashion', 'home decor', 'garden', 'gardening', 'self-help', 'mindfulness', 'vacation', 'holiday destination'],
+    he: ['אורח חיים', 'תייר', 'טיול', 'הורות', 'עיצוב', 'פנאי', 'זוגיות', 'אופנה', 'גינה', 'שינה', 'חופשה', 'נופש', 'פסיכולוג', 'לייף סטייל', 'לייפסטייל'],
+  },
+  Philosophy: {
+    en: ['philosophy', 'philosopher', 'philosophers', 'ethics', 'ethical', 'consciousness', 'morality', 'moral', 'existential', 'metaphysics', 'stoic', 'stoicism', 'meaning of life', 'free will', 'epistemology', 'theology'],
+    he: ['פילוסופ', 'אתיק', 'תודעה', 'מוסר', 'קיום', 'מטאפיז', 'סטואה', 'משמעות החיים', 'רצון חופשי', 'תיאולוג', 'הגות', 'הוגה'],
+  },
+  Media: {
+    en: ['journalism', 'journalist', 'journalists', 'newsroom', 'press freedom', 'newspaper', 'newspapers', 'media', 'editor', 'editors', 'reporter', 'reporters', 'disinformation', 'misinformation', 'broadcast', 'broadcaster', 'publisher', 'news outlet', 'tabloid', 'press'],
+    he: ['עיתונ', 'עיתונא', 'חדר חדשות', 'חופש העיתונות', 'תקשורת', 'עורך ', 'עורכת', 'כתב ', 'כתבת ', 'דיסאינפורמ', 'פייק', 'שידור', 'כלי תקשורת', 'אמצעי התקשורת'],
   },
   Politics: {
     en: ['election', 'elections', 'knesset', 'minister', 'ministers', 'government', 'coalition', 'parliament', 'president', 'netanyahu', 'vote', 'voters', 'court', 'supreme court', 'opposition', 'lawmaker', 'lawmakers', 'senate', 'congress', 'trump', 'prime minister', 'party', 'cabinet', 'bill', 'legislation', 'politics', 'political', 'diplomat', 'diplomatic', 'sanctions', 'policy'],
@@ -36,12 +64,21 @@ const RULES: Record<Exclude<Topic, 'General'>, { en: string[]; he: string[] }> =
 const CATEGORY_MAP: [RegExp, Topic][] = [
   [/(\b(politic|election|knesset|government)|פוליטי|מדיני|בחירות|כנסת)/i, 'Politics'],
   [/(\b(econom|business|market|financ|money|bank|real estate)|כלכל|עסקים|שוק ההון|נדל|צרכנות|כסף)/i, 'Economy'],
-  [/(\b(tech|science|startup|cyber|gadget|ai|artificial|venture|apps?)\b|\btech|הייטק|טכנולוג|מדע|סטארט|סייבר)/i, 'Tech'],
+  [/(\b(tech|startup|cyber|gadget|ai|artificial|venture|apps?)\b|\btech|הייטק|טכנולוג|סטארט|סייבר)/i, 'Tech'],
+  [/(\b(science|scientific|research|space|astronomy)\b|מדע|מחקר|חלל|אסטרונומ)/i, 'Science'],
   [/(\b(security|defen[cs]e|military|terror|war|idf|israel at war|hamas)\b|\bterror|ביטחון|צבא|מלחמ|צה"ל|צה״ל)/i, 'Security'],
-  [/(\b(health|medic|wellness)|בריאות|רפוא)/i, 'Health'],
-  [/(\b(culture|arts?|entertainment|film|music|books?|sports?|lifestyle|food|travel|celeb)\b|תרבות|בידור|ספורט|אוכל|תיירות|סלבס|אמנות|פנאי)/i, 'Culture'],
+  [/(\b(health|medic)\b|בריאות|רפוא)/i, 'Health'],
+  [/(\b(books?|literature|literary|poetry|author)\b|ספרים|ספרות|שירה)/i, 'Books'],
+  [/(\b(food|recipe|cooking|restaurant|chef|cuisine)\b|אוכל|מתכון|מסעד|בישול|קולינר)/i, 'Food'],
+  [/(\b(climate|environment|wildlife|ecology|conservation|nature)\b|אקלים|סביב|טבע|אקולוג)/i, 'Nature'],
+  [/(\b(lifestyle|travel|tourism|fashion|wellness|wellbeing|parenting|psychology)\b|אורח חיים|תייר|טיול|פנאי|אופנה|הורות|פסיכולוג)/i, 'Lifestyle'],
+  [/(\b(philosoph|ethics|consciousness)\b|פילוסופ|אתיק|הגות)/i, 'Philosophy'],
+  [/(\b(journalis|newsroom|press|media critic|disinformation)\b|עיתונ|תקשורת|חדר חדשות)/i, 'Media'],
+  [/(\b(culture|arts?|entertainment|film|music|sports?|celeb|theatre|theater)\b|תרבות|בידור|ספורט|סלבס|אמנות)/i, 'Culture'],
   [/(\b(world|international|middle east|europe|asia|africa|americas|us news|global)\b|עולם|בעולם|חו"ל|חו״ל)/i, 'World'],
 ];
+
+const SPECIALIST: ReadonlySet<Topic> = new Set(['Economy', 'Tech', 'Health', 'Science', 'Culture', 'Books', 'Food', 'Nature', 'Lifestyle', 'Philosophy', 'Media']);
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const EN_REGEX = Object.fromEntries(
@@ -74,7 +111,7 @@ export function classify(title: string, summary: string, categories: string[], l
   }
   if (scores.size === 0) {
     // No signal at all: specialist desks keep their desk, general desks → General.
-    return fallback === 'Economy' || fallback === 'Tech' ? fallback : 'General';
+    return SPECIALIST.has(fallback) ? fallback : 'General';
   }
   // Light bias toward the newsroom's own desk so weak signals don't flip it.
   add(fallback, 1.5);

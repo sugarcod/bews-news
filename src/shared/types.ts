@@ -1,6 +1,6 @@
 export type NewsLang = 'en' | 'he';
-export type Topic = 'Politics' | 'Economy' | 'Tech' | 'Security' | 'Health' | 'Culture' | 'World' | 'General';
-export const TOPICS: Topic[] = ['Politics', 'Economy', 'Tech', 'Security', 'Health', 'Culture', 'World', 'General'];
+export type Topic = 'Politics' | 'Economy' | 'Tech' | 'Security' | 'Health' | 'Science' | 'Culture' | 'Books' | 'Food' | 'Nature' | 'Lifestyle' | 'Philosophy' | 'Media' | 'World' | 'General';
+export const TOPICS: Topic[] = ['Politics', 'Economy', 'Tech', 'Security', 'Health', 'Science', 'Culture', 'Books', 'Food', 'Nature', 'Lifestyle', 'Philosophy', 'Media', 'World', 'General'];
 
 export interface SourceInfo {
   id: string;

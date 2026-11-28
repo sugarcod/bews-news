@@ -32,6 +32,26 @@ export const SOURCES: SourceInfo[] = [
   { id: 'ynet-health', name: 'ynet בריאות', url: 'https://www.ynet.co.il/Integration/StoryRss1208.xml', lang: 'he', topic: 'Health', region: 'israel', color: '#C43B5A', monogram: 'y+', site: 'ynet.co.il' },
   { id: 'kikar', name: 'כיכר השבת', url: 'https://www.kikar.co.il/feed', lang: 'he', topic: 'Politics', region: 'israel', color: '#163E7A', monogram: 'כ', site: 'kikar.co.il' },
   { id: 'israelhayom', name: 'ישראל היום', url: 'https://www.israelhayom.co.il/rss.xml', lang: 'he', topic: 'Politics', region: 'israel', color: '#0A3161', monogram: 'יה', site: 'israelhayom.co.il' },
+  // English — ideas, science, nature, books, food, lifestyle, media
+  { id: 'aeon', name: 'Aeon', url: 'https://aeon.co/feed.rss', lang: 'en', topic: 'Philosophy', region: 'world', color: '#1C1C1C', monogram: 'Ae', site: 'aeon.co' },
+  { id: 'psyche', name: 'Psyche', url: 'https://psyche.co/feed.rss', lang: 'en', topic: 'Lifestyle', region: 'world', color: '#5B4A3A', monogram: 'Ps', site: 'psyche.co' },
+  { id: 'bigthink', name: 'Big Think', url: 'https://bigthink.com/feed/', lang: 'en', topic: 'Science', region: 'world', color: '#0B3D4A', monogram: 'BT', site: 'bigthink.com' },
+  { id: 'bbc-science', name: 'BBC Science', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', lang: 'en', topic: 'Science', region: 'world', color: '#006658', monogram: 'BBC', site: 'bbc.com' },
+  { id: 'mongabay', name: 'Mongabay', url: 'https://news.mongabay.com/feed/', lang: 'en', topic: 'Nature', region: 'world', color: '#2E7D32', monogram: 'Mb', site: 'mongabay.com' },
+  { id: 'marginalian', name: 'The Marginalian', url: 'https://feeds.feedburner.com/brainpickings/rss', lang: 'en', topic: 'Books', region: 'world', color: '#6B3A2A', monogram: 'Mg', site: 'themarginalian.org' },
+  { id: 'nieman', name: 'Nieman Lab', url: 'https://www.niemanlab.org/feed/', lang: 'en', topic: 'Media', region: 'world', color: '#A31F34', monogram: 'NL', site: 'niemanlab.org' },
+  { id: 'atlas', name: 'Atlas Obscura', url: 'https://www.atlasobscura.com/feeds/latest', lang: 'en', topic: 'Lifestyle', region: 'world', color: '#3E2F1C', monogram: 'AO', site: 'atlasobscura.com' },
+  { id: 'guardian-food', name: 'Guardian Food', url: 'https://www.theguardian.com/food/rss', lang: 'en', topic: 'Food', region: 'world', color: '#1A4731', monogram: 'G', site: 'theguardian.com' },
+  // Hebrew — culture, food, books, science, nature, lifestyle, media, ideas
+  { id: 'ynet-culture', name: 'ynet תרבות', url: 'https://www.ynet.co.il/Integration/StoryRss538.xml', lang: 'he', topic: 'Culture', region: 'israel', color: '#B42318', monogram: 'yT', site: 'ynet.co.il' },
+  { id: 'ynet-pnai', name: 'ynet פנאי', url: 'https://www.ynet.co.il/Integration/StoryRss598.xml', lang: 'he', topic: 'Lifestyle', region: 'israel', color: '#C45C2A', monogram: 'yP', site: 'ynet.co.il' },
+  { id: 'walla-food', name: 'וואלה אוכל', url: 'https://rss.walla.co.il/feed/9?type=main', lang: 'he', topic: 'Food', region: 'israel', color: '#E87722', monogram: 'וא', site: 'walla.co.il' },
+  { id: 'haaretz-culture', name: 'הארץ תרבות', url: 'https://www.haaretz.co.il/srv/htz---culture---rss', lang: 'he', topic: 'Culture', region: 'israel', color: '#333333', monogram: 'הת', site: 'haaretz.co.il' },
+  { id: 'haaretz-books', name: 'הארץ ספרים', url: 'https://www.haaretz.co.il/srv/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D--%D7%94%D7%90%D7%A8%D7%A5-rss', lang: 'he', topic: 'Books', region: 'israel', color: '#5A3A28', monogram: 'הס', site: 'haaretz.co.il' },
+  { id: 'haaretz-science', name: 'הארץ מדע', url: 'https://www.haaretz.co.il/srv/%D7%9E%D7%93%D7%A2--%D7%94%D7%90%D7%A8%D7%A5-rss', lang: 'he', topic: 'Science', region: 'israel', color: '#1F4E5A', monogram: 'המ', site: 'haaretz.co.il' },
+  { id: 'the7eye', name: 'העין השביעית', url: 'https://www.the7eye.org.il/feed/', lang: 'he', topic: 'Media', region: 'israel', color: '#7A1F2B', monogram: 'ע7', site: 'the7eye.org.il' },
+  { id: 'alaxon', name: 'אלכסון', url: 'https://feeds.feedburner.com/AlaxonAll', lang: 'he', topic: 'Philosophy', region: 'israel', color: '#2A2A2A', monogram: 'אל', site: 'alaxon.co.il' },
+  { id: 'zavit', name: 'זווית', url: 'https://www.zavit.org.il/feed/', lang: 'he', topic: 'Nature', region: 'israel', color: '#2F6B3A', monogram: 'ז', site: 'zavit.org.il' },
 ];
 
 export const SOURCE_MAP = new Map(SOURCES.map((s) => [s.id, s]));
