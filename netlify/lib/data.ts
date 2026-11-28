@@ -44,7 +44,7 @@ export function mergeArticles(base: StaticArticle[], extra: Iterable<StaticArtic
 export async function loadArticles(): Promise<{ articles: StaticArticle[]; updatedAt: number; source: 'github' | 'live' }> {
   if (!cache || Date.now() - cache.at > TTL_MS) {
     try {
-      const res = await fetch(`${DATA_BASE}/articles.json`, { signal: AbortSignal.timeout(8000) });
+      const res = await fetch(`${DATA_BASE}/articles.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as StaticData;
       if (!Array.isArray(data.articles) || !data.articles.length) throw new Error('empty data');
@@ -71,7 +71,7 @@ export function rememberLive(articles: StaticArticle[]): void {
 export async function loadMeta(): Promise<StaticMeta | null> {
   if (metaCache && Date.now() - metaCache.at < TTL_MS) return metaCache.meta;
   try {
-    const res = await fetch(`${DATA_BASE}/meta.json`, { signal: AbortSignal.timeout(6000) });
+    const res = await fetch(`${DATA_BASE}/meta.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
     const meta = res.ok ? ((await res.json()) as StaticMeta) : null;
     metaCache = { at: Date.now(), meta };
     return meta;
