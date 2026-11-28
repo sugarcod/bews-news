@@ -72,7 +72,7 @@ export async function fetchFeed(src: SourceInfo, timeoutMs = 20_000): Promise<Fe
   const shift = maxTs > now + 20 * 60_000 ? israelOffsetMs(maxTs) : 0;
   const out: FeedArticle[] = [];
   const seen = new Set<string>();
-  for (const item of feed.items.slice(0, 60)) {
+  for (const item of feed.items.slice(0, 40)) {
     const url = (item.link || item.guid || '').trim();
     const title = cleanText(item.title || '');
     if (!url || !/^https?:/i.test(url) || !title || seen.has(url)) continue;

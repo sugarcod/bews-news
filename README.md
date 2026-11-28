@@ -1,6 +1,6 @@
 # bews news
 
-English + Hebrew news wire (13 RSS feeds) with tap-to-translate into Russian,
+English + Hebrew news wire (RSS feeds) with tap-to-translate into Russian,
 phrase selection, on-demand sentence translation and a personal vocabulary with
 Anki-ready CSV export. Installable PWA (Android Chrome / desktop).
 
@@ -39,7 +39,7 @@ Every word/sentence translation is cached in SQLite keyed by
 |---|---|---|
 | GET | `/api/articles?days=7&q=&all=1&lang=` | article list |
 | GET | `/api/articles/:id` | full text (extracted on demand, cached) |
-| GET/POST | `/api/refresh` | pull all 13 feeds now |
+| GET/POST | `/api/refresh` | pull all feeds now |
 | POST | `/api/translate` `{text, source: en\|he, target: ru}` | cached translation |
 | GET/POST/DELETE | `/api/vocab`, `/api/vocab/:id` | vocabulary |
 | GET | `/api/vocab/export.csv` | `word,translation,context,language,source` |
@@ -51,7 +51,7 @@ Every word/sentence translation is cached in SQLite keyed by
 
 ## Online deployment (GitHub Actions + Netlify, zero build minutes)
 - **`.github/workflows/sync-rss.yml`** runs hourly (and on demand): `scripts/sync-feeds-static.ts`
-  fetches the 13 feeds, classifies topics, extracts full text for recent stories and force-pushes
+  fetches the configured feeds, classifies topics, extracts full text for recent stories and force-pushes
   `articles.json` + `meta.json` to the orphan **`data`** branch (so `main` never changes and nothing rebuilds).
 - **Netlify Functions** (`netlify/functions`) serve `/api/articles`, `/api/articles/:id`, `/api/translate`,
   `/api/refresh`, `/api/sources`, `/api/stats`, reading `https://raw.githubusercontent.com/<repo>/data/articles.json`

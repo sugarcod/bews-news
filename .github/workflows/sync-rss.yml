@@ -33,7 +33,7 @@ jobs:
             git show FETCH_HEAD:articles.json > /tmp/prev-articles.json || true
           fi
 
-      - name: Fetch 13 feeds, classify, extract full text
+      - name: Fetch feeds, classify, extract full text
         run: node scripts/sync-feeds-static.ts --out data-branch --existing /tmp/prev-articles.json
 
       - name: Publish to the data branch (single orphan commit)

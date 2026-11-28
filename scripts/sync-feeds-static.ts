@@ -27,6 +27,7 @@ const EXISTING = arg('existing', process.env.DATA_URL || `https://raw.githubuser
 const KEEP_DAYS = Number(process.env.KEEP_DAYS || 14);
 const EXTRACT_HOURS = Number(process.env.EXTRACT_HOURS || 72);
 const EXTRACT_MAX = Number(process.env.EXTRACT_MAX || 400);
+const FULLTEXT_DAYS = Number(process.env.FULLTEXT_DAYS || 7);
 const CONCURRENCY = 8;
 
 async function loadExisting(): Promise<StaticArticle[]> {
@@ -100,6 +101,19 @@ await Promise.all(
 console.log(`[sync] extracted ${done} articles (${full} full text)`);
 
 const updatedAt = Date.now();
+// Keep pre-extracted full text only for recent stories so articles.json stays phone-friendly.
+const fulltextCutoff = Date.now() - FULLTEXT_DAYS * 86400_000;
+let stripped = 0;
+for (const a of articles) {
+  if (a.paragraphs && a.publishedAt < fulltextCutoff) {
+    a.paragraphs = undefined;
+    a.extraction = undefined;
+    a.extractedAt = undefined;
+    stripped++;
+  }
+}
+if (stripped) console.log(`[sync] dropped full text from ${stripped} articles older than ${FULLTEXT_DAYS}d`);
+
 const data: StaticData = { version: 1, updatedAt, articles };
 const meta: StaticMeta = {
   version: 1,

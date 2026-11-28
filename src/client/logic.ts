@@ -1,5 +1,6 @@
 import type { ArticleSummary, NewsLang, SourceInfo, Topic } from '../shared/types.ts';
 import { TOPICS } from '../shared/types.ts';
+import { SOURCE_COUNT as FEED_SOURCE_COUNT } from '../core/feeds.ts';
 
 export type TimeRange = 'all' | 'today' | '2d' | 'week';
 export interface Filters {
@@ -145,4 +146,4 @@ export const TOPIC_COLORS: Record<Topic, string> = {
 };
 
 export const isHebrew = (s: string) => /[\u0590-\u05FF]/.test(s);
-export const SOURCE_COUNT = 13;
+export const SOURCE_COUNT = FEED_SOURCE_COUNT;

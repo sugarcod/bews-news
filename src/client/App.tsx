@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ArticleSummary, SourceInfo, VocabEntry } from '../shared/types.ts';
 import { I18nContext, makeI18n, type UiLang } from './i18n.ts';
 import { api } from './api.ts';
-import { DEFAULT_FILTERS, activeFilterCount, loadJSON, sourceMap, type Filters } from './logic.ts';
+import { DEFAULT_FILTERS, SOURCE_COUNT, activeFilterCount, loadJSON, sourceMap, type Filters } from './logic.ts';
 import { normWord } from './tokenize.ts';
 import { BottomNav, type Tab } from './components/Chrome.tsx';
 import { WireScreen } from './screens/Wire.tsx';
@@ -160,7 +160,7 @@ export default function App() {
         {route.tab === 'vocab' && <VocabScreen vocab={vocab} onDelete={deleteVocab} onOpenArticle={(id) => pushLayer({ kind: 'article', id })} />}
         {route.tab === 'saved' && <SavedScreen items={bookmarks} sources={srcMap} onOpen={openArticle} onBookmark={toggleBookmark} />}
         {route.tab === 'settings' && <SettingsScreen sources={sources} refreshing={refreshing} onRefresh={refresh} version={version} />}
-        <Footer onTab={setTab} sourceCount={sources.length || undefined} />
+        <Footer onTab={setTab} sourceCount={sources.length || SOURCE_COUNT} />
       </div>
 
       <BottomNav tab={route.tab} onTab={setTab} vocabCount={vocab.length} />

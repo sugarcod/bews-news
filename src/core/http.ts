@@ -21,6 +21,11 @@ export async function fetchText(url: string, timeoutMs = 15_000, accept = '*/*')
     const head = new TextDecoder('latin1').decode(buf.slice(0, 1024));
     charset = /encoding=["']([^"']+)["']/i.exec(head)?.[1] || /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1];
   }
+  // Trust the bytes over a lying XML declaration: Kan News serves UTF-8 labelled "utf-16".
+  const utf16Bom = (buf[0] === 0xff && buf[1] === 0xfe) || (buf[0] === 0xfe && buf[1] === 0xff);
+  const asciiXml = buf[0] === 0x3c && (buf[1] === 0x3f || buf[1] === 0x72 || buf[1] === 0x66 || buf[1] === 0x52 || buf[1] === 0x46);
+  if (utf16Bom) charset = 'utf-16';
+  else if (asciiXml) charset = 'utf-8';
   let decoder: TextDecoder;
   try {
     decoder = new TextDecoder((charset || 'utf-8').toLowerCase().replace(/["']/g, ''));
