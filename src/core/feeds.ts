@@ -49,7 +49,7 @@ export const SOURCES: SourceInfo[] = [
   { id: 'haaretz-culture', name: 'הארץ תרבות', url: 'https://www.haaretz.co.il/srv/htz---culture---rss', lang: 'he', topic: 'Culture', region: 'israel', color: '#333333', monogram: 'הת', site: 'haaretz.co.il' },
   { id: 'haaretz-books', name: 'הארץ ספרים', url: 'https://www.haaretz.co.il/srv/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D--%D7%94%D7%90%D7%A8%D7%A5-rss', lang: 'he', topic: 'Books', region: 'israel', color: '#5A3A28', monogram: 'הס', site: 'haaretz.co.il' },
   { id: 'haaretz-science', name: 'הארץ מדע', url: 'https://www.haaretz.co.il/srv/%D7%9E%D7%93%D7%A2--%D7%94%D7%90%D7%A8%D7%A5-rss', lang: 'he', topic: 'Science', region: 'israel', color: '#1F4E5A', monogram: 'המ', site: 'haaretz.co.il' },
-  { id: 'the7eye', name: 'העין השביעית', url: 'https://www.the7eye.org.il/feed/', lang: 'he', topic: 'Media', region: 'israel', color: '#7A1F2B', monogram: 'ע7', site: 'the7eye.org.il' },
+  { id: 'hamakom', name: 'המקום', url: 'https://www.ha-makom.co.il/feed/', lang: 'he', topic: 'Media', region: 'israel', color: '#7A1F2B', monogram: 'הכ', site: 'ha-makom.co.il' },
   { id: 'alaxon', name: 'אלכסון', url: 'https://feeds.feedburner.com/AlaxonAll', lang: 'he', topic: 'Philosophy', region: 'israel', color: '#2A2A2A', monogram: 'אל', site: 'alaxon.co.il' },
   { id: 'zavit', name: 'זווית', url: 'https://www.zavit.org.il/feed/', lang: 'he', topic: 'Nature', region: 'israel', color: '#2F6B3A', monogram: 'ז', site: 'zavit.org.il' },
 ];
