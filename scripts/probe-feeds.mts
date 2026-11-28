@@ -10,8 +10,8 @@ import { SOURCES } from '../src/core/feeds.ts';
 import Parser from 'rss-parser';
 
 const NEW_IDS = new Set([
-  'kan', 'n12', 'walla', 'haaretz-he', 'themarker', 'davar', 'kikar', 'israelhayom',
-  'haaretz-en', 'jns', 'inn', 'almonitor', 'aljazeera', 'ars', 'bbc-health',
+  'kan', 'n12', 'walla', 'haaretz-he', 'themarker', 'ynet-health', 'kikar', 'israelhayom',
+  'haaretz-en', 'jns', 'dw-en', 'almonitor', 'aljazeera', 'ars', 'bbc-health',
 ]);
 
 const onlyNew = process.argv.includes('--new');
@@ -65,5 +65,5 @@ for (const r of rows) {
 const failed = rows.filter((r) => !r.ok || r.recent === 0);
 if (failed.length) {
   console.log(`\n${failed.length} problem(s): ${failed.map((r) => `${r.id} (${r.error || 'no items in last 3d'})`).join(', ')}`);
-  if (onlyNew && failed.some((r) => !r.ok)) process.exit(1);
+  if (onlyNew if (onlyNew && failed.some((r) => !r.ok)) process.exit(1);if (onlyNew && failed.some((r) => !r.ok)) process.exit(1); failed.some((r) => !r.ok)) { console.log("PROBE_FAILED"); process.exit(1); }
 }

@@ -8,7 +8,6 @@ export const SOURCES: SourceInfo[] = [
   { id: 'globes-en', name: 'Globes', url: 'https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725', lang: 'en', topic: 'Economy', region: 'israel', color: '#0E7C66', monogram: 'G', site: 'en.globes.co.il' },
   { id: 'haaretz-en', name: 'Haaretz', url: 'https://www.haaretz.com/srv/haaretz-latest-headlines', lang: 'en', topic: 'Politics', region: 'israel', color: '#111111', monogram: 'HZ', site: 'haaretz.com' },
   { id: 'jns', name: 'JNS', url: 'https://www.jns.org/feed/', lang: 'en', topic: 'Politics', region: 'israel', color: '#1B4F72', monogram: 'JNS', site: 'jns.org' },
-  { id: 'inn', name: 'Israel National News', url: 'https://www.israelnationalnews.com/Rss.aspx?act=.1', lang: 'en', topic: 'Politics', region: 'israel', color: '#1E6B3A', monogram: 'INN', site: 'israelnationalnews.com' },
   { id: 'almonitor', name: 'Al-Monitor', url: 'https://www.al-monitor.com/rss', lang: 'en', topic: 'Politics', region: 'israel', color: '#8A6A2F', monogram: 'AM', site: 'al-monitor.com' },
   // English — world / business / tech / health
   { id: 'bbc-world', name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', lang: 'en', topic: 'World', region: 'world', color: '#B80000', monogram: 'BBC', site: 'bbc.com' },
@@ -16,6 +15,7 @@ export const SOURCES: SourceInfo[] = [
   { id: 'bbc-health', name: 'BBC Health', url: 'https://feeds.bbci.co.uk/news/health/rss.xml', lang: 'en', topic: 'Health', region: 'world', color: '#9B1D4A', monogram: 'BBC', site: 'bbc.com' },
   { id: 'guardian-world', name: 'The Guardian', url: 'https://www.theguardian.com/world/rss', lang: 'en', topic: 'World', region: 'world', color: '#052962', monogram: 'G', site: 'theguardian.com' },
   { id: 'aljazeera', name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml', lang: 'en', topic: 'World', region: 'world', color: '#FF9C00', monogram: 'AJ', site: 'aljazeera.com' },
+  { id: 'dw-en', name: 'DW', url: 'https://rss.dw.com/xml/rss-en-world', lang: 'en', topic: 'World', region: 'world', color: '#1A1A1A', monogram: 'DW', site: 'dw.com' },
   { id: 'techcrunch', name: 'TechCrunch', url: 'https://techcrunch.com/feed/', lang: 'en', topic: 'Tech', region: 'world', color: '#0A9E01', monogram: 'TC', site: 'techcrunch.com' },
   { id: 'ars', name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index', lang: 'en', topic: 'Tech', region: 'world', color: '#FF4E00', monogram: 'Ars', site: 'arstechnica.com' },
   // Hebrew — Israel
@@ -29,7 +29,7 @@ export const SOURCES: SourceInfo[] = [
   { id: 'walla', name: 'וואלה', url: 'https://www.walla.co.il/rss/feed/news', lang: 'he', topic: 'Politics', region: 'israel', color: '#0077C8', monogram: 'ו', site: 'walla.co.il' },
   { id: 'haaretz-he', name: 'הארץ', url: 'https://www.haaretz.co.il/srv/rss---feedly', lang: 'he', topic: 'Politics', region: 'israel', color: '#222222', monogram: 'הא', site: 'haaretz.co.il' },
   { id: 'themarker', name: 'TheMarker', url: 'https://www.themarker.com/srv/tm-all-articles', lang: 'he', topic: 'Economy', region: 'israel', color: '#007A5A', monogram: 'TM', site: 'themarker.com' },
-  { id: 'davar', name: 'דבר', url: 'https://www.davar1.co.il/feed/', lang: 'he', topic: 'Politics', region: 'israel', color: '#A31F34', monogram: 'ד', site: 'davar1.co.il' },
+  { id: 'ynet-health', name: 'ynet בריאות', url: 'https://www.ynet.co.il/Integration/StoryRss1208.xml', lang: 'he', topic: 'Health', region: 'israel', color: '#C43B5A', monogram: 'y+', site: 'ynet.co.il' },
   { id: 'kikar', name: 'כיכר השבת', url: 'https://www.kikar.co.il/feed', lang: 'he', topic: 'Politics', region: 'israel', color: '#163E7A', monogram: 'כ', site: 'kikar.co.il' },
   { id: 'israelhayom', name: 'ישראל היום', url: 'https://www.israelhayom.co.il/rss.xml', lang: 'he', topic: 'Politics', region: 'israel', color: '#0A3161', monogram: 'יה', site: 'israelhayom.co.il' },
 ];
