@@ -9,7 +9,7 @@ import { refreshAll, startScheduler, isRefreshing, getLastRefreshAt, getNextRefr
 import { getArticle, expireSummaryFallbacks } from './extract.ts';
 import { cachedTranslate } from './translate-cache.ts';
 import { providerInfo } from '../lib/translator.ts';
-import { synthesize, MAX_TTS_CHARS, type TtsLang } from '../lib/tts-providers.ts';
+import { synthesize, clampRate, MAX_TTS_CHARS, RATE_AWARE, type TtsLang } from '../lib/tts-providers.ts';
 import type { ArticleSummary, NewsLang, Stats, Topic, VocabEntry } from '../shared/types.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -115,11 +115,14 @@ app.all('/api/tts', h(async (req, res) => {
   if (!lang) return res.status(400).json({ error: 'lang_must_be_en_or_he' });
   if (text.length > MAX_TTS_CHARS) return res.status(413).json({ error: 'text_too_long' });
   try {
-    const r = await synthesize(text, lang);
+    const rate = clampRate(src.rate, lang);
+    const r = await synthesize(text, lang, rate);
     res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('X-TTS-Rate', String(rate));
+    res.setHeader('X-TTS-Rate-Applied', RATE_AWARE.has(r.provider) ? '1' : '0');
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.setHeader('X-TTS-Provider', r.provider);
-    res.setHeader('Access-Control-Expose-Headers', 'X-TTS-Provider');
+    res.setHeader('Access-Control-Expose-Headers', 'X-TTS-Provider, X-TTS-Rate, X-TTS-Rate-Applied');
     res.send(Buffer.from(r.audio));
   } catch (e) {
     res.status(502).json({ error: 'tts_failed', detail: e instanceof Error ? e.message : String(e) });

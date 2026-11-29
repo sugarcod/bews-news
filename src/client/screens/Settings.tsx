@@ -5,11 +5,13 @@ import { useI18n } from '../i18n.ts';
 import { api } from '../api.ts';
 import { PageHeader } from '../components/Chrome.tsx';
 import { LangBadge, Segmented, SourceIcon, Spinner, cx } from '../components/ui.tsx';
+import { DEFAULT_RATES, RATE_OPTIONS, setRate, useRates, type SpeakLang } from '../../lib/tts.ts';
 
 interface Props { sources: SourceInfo[]; refreshing: boolean; onRefresh: () => Promise<void> | void; version: number }
 
 export function SettingsScreen({ sources, refreshing, onRefresh, version }: Props) {
   const { t, lang, setLang, rel } = useI18n();
+  const rates = useRates();
   const [stats, setStats] = useState<Stats | null>(null);
   useEffect(() => { api.stats().then(setStats).catch(() => {}); }, [version, refreshing]);
 
@@ -22,6 +24,19 @@ export function SettingsScreen({ sources, refreshing, onRefresh, version }: Prop
       <div className="space-y-4 px-5">
         <Card title={t('interfaceLanguage')}>
           <Segmented value={lang} onChange={setLang} options={[{ value: 'ru', label: 'Русский' }, { value: 'en', label: 'English' }]} />
+        </Card>
+
+        <Card title={t('speechSpeed')}>
+          {(['he', 'en'] as SpeakLang[]).map((l) => (
+            <div key={l} className="mb-3">
+              <div className="mb-1.5 flex items-center justify-between text-[14px]">
+                <span className="inline-flex items-center gap-2 font-semibold text-ink"><LangBadge lang={l} />{t(l === 'he' ? 'speechHebrew' : 'speechEnglish')}</span>
+                <span className="text-[12px] text-muted">{t('speechDefault')}: {DEFAULT_RATES[l]}%</span>
+              </div>
+              <Segmented value={String(rates[l])} onChange={(v) => setRate(l, Number(v))} options={RATE_OPTIONS[l].map((r) => ({ value: String(r), label: `${r}%` }))} />
+            </div>
+          ))}
+          <p className="text-[12.5px] leading-relaxed text-muted">{t('speechSpeedHint')}</p>
         </Card>
 
         <Card title={t('autoRefresh')}>

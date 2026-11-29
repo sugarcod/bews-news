@@ -10,7 +10,7 @@ import { secMsGec } from './edge-gec.ts';
 
 export type TtsLang = 'en' | 'he';
 export interface TtsResult { audio: Uint8Array; provider: string }
-interface TtsProvider { name: string; isConfigured(): boolean; synth(text: string, lang: TtsLang): Promise<Uint8Array> }
+interface TtsProvider { name: string; isConfigured(): boolean; synth(text: string, lang: TtsLang, rate: number): Promise<Uint8Array> }
 
 export const VOICES: Record<TtsLang, { voice: string; locale: string }> = {
   en: { voice: process.env.TTS_VOICE_EN || 'en-US-AriaNeural', locale: 'en-US' },
@@ -19,8 +19,17 @@ export const VOICES: Record<TtsLang, { voice: string; locale: string }> = {
 export const MAX_TTS_CHARS = 1500;
 
 const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
-const ssml = (text: string, lang: TtsLang) =>
-  `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${VOICES[lang].locale}'><voice name='${VOICES[lang].voice}'><prosody pitch='+0Hz' rate='${lang === 'he' ? '-5%' : '+0%'}' volume='+0%'>${escapeXml(text)}</prosody></voice></speak>`;
+/** Speaking rate in % of normal speed. Hebrew defaults slower for language learners. */
+export const DEFAULT_RATE: Record<TtsLang, number> = { en: 100, he: 75 };
+export const clampRate = (v: unknown, lang: TtsLang): number => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n > 0 ? Math.min(150, Math.max(50, n)) : DEFAULT_RATE[lang];
+};
+/** Providers that honour the SSML prosody rate (others need client-side playbackRate). */
+export const RATE_AWARE = new Set(['azure-speech', 'edge-neural']);
+const prosodyRate = (rate: number) => `${rate >= 100 ? '+' : ''}${rate - 100}%`;
+const ssml = (text: string, lang: TtsLang, rate: number) =>
+  `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${VOICES[lang].locale}'><voice name='${VOICES[lang].voice}'><prosody pitch='+0Hz' rate='${prosodyRate(rate)}' volume='+0%'>${escapeXml(text)}</prosody></voice></speak>`;
 
 function concat(parts: Uint8Array[]): Uint8Array {
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -33,7 +42,7 @@ function concat(parts: Uint8Array[]): Uint8Array {
 const azureSpeech: TtsProvider = {
   name: 'azure-speech',
   isConfigured: () => !!(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION),
-  async synth(text, lang) {
+  async synth(text, lang, rate) {
     const res = await fetch(`https://${process.env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: 'POST',
       headers: {
@@ -42,7 +51,7 @@ const azureSpeech: TtsProvider = {
         'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
         'User-Agent': 'bews-news',
       },
-      body: ssml(text, lang),
+      body: ssml(text, lang, rate),
       signal: AbortSignal.timeout(12_000),
     });
     if (!res.ok) throw new Error(`azure-speech HTTP ${res.status}`);
@@ -58,7 +67,7 @@ const EDGE_MAJOR = EDGE_VERSION.split('.')[0];
 const edgeNeural: TtsProvider = {
   name: 'edge-neural',
   isConfigured: () => typeof WebSocket !== 'undefined',
-  async synth(text, lang) {
+  async synth(text, lang, rate) {
     const connId = randomUUID().replace(/-/g, '');
     const url =
       `wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=${EDGE_TOKEN}` +
@@ -93,7 +102,7 @@ const edgeNeural: TtsProvider = {
           `X-Timestamp:${ts}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n` +
             '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}',
         );
-        ws.send(`X-RequestId:${connId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${ts}Z\r\nPath:ssml\r\n\r\n${ssml(text, lang)}`);
+        ws.send(`X-RequestId:${connId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${ts}Z\r\nPath:ssml\r\n\r\n${ssml(text, lang, rate)}`);
       };
       ws.onmessage = (e: MessageEvent) => {
         if (typeof e.data === 'string') {
@@ -138,7 +147,7 @@ export function chunkText(text: string, max = 180): string[] {
 const googleTts: TtsProvider = {
   name: 'google-tts',
   isConfigured: () => true,
-  async synth(text, lang) {
+  async synth(text, lang, rate) {
     const chunks = chunkText(text, 180);
     const parts: Uint8Array[] = [];
     for (let i = 0; i < chunks.length; i++) {
@@ -163,7 +172,7 @@ export function ttsProviderInfo() {
 }
 
 /** Synthesize with automatic fallback; a failing provider is skipped for a few minutes. */
-export async function synthesize(rawText: string, lang: TtsLang): Promise<TtsResult> {
+export async function synthesize(rawText: string, lang: TtsLang, rate: number = DEFAULT_RATE[lang]): Promise<TtsResult> {
   const text = rawText.replace(/\s+/g, ' ').trim().slice(0, MAX_TTS_CHARS);
   if (!text) throw new Error('empty text');
   const errors: string[] = [];
@@ -172,7 +181,7 @@ export async function synthesize(rawText: string, lang: TtsLang): Promise<TtsRes
   const healthy = chain.filter((p) => (cooldown.get(p.name) || 0) <= now);
   for (const p of healthy.length ? healthy : chain) {
     try {
-      const audio = await p.synth(text, lang);
+      const audio = await p.synth(text, lang, rate);
       if (audio.length < 200) throw new Error(`${p.name}: audio too short`);
       cooldown.delete(p.name);
       return { audio, provider: p.name };

@@ -40,7 +40,7 @@ const en = {
   // saved
   savedTitle: 'Saved', savedSubtitle: 'Stories you bookmarked', emptySaved: 'No saved stories yet.', emptySavedHint: 'Tap the bookmark on any story to keep it here.',
   // settings
-  settingsTitle: 'Settings', interfaceLanguage: 'Interface language', refreshNow: 'Refresh RSS now', autoRefresh: 'Auto-refresh', every: 'every', minutes: 'min',
+  settingsTitle: 'Settings', interfaceLanguage: 'Interface language', speechSpeed: 'Speech speed', speechHebrew: 'Hebrew', speechEnglish: 'English', speechDefault: 'default', speechSpeedHint: 'Applies to single sentences and to “Listen to article”. 100% = normal speed.', refreshNow: 'Refresh RSS now', autoRefresh: 'Auto-refresh', every: 'every', minutes: 'min',
   lastRefresh: 'Last refresh', nextRefresh: 'Next refresh', never: 'never', cache: 'Cache & storage', cachedTranslations: 'Cached translations',
   wordsLabel: 'words', sentencesLabel: 'sentences', articlesLabel: 'Articles in database', fullTextCached: 'Full texts cached', vocabCount: 'Vocabulary entries', bookmarksCount: 'Bookmarks',
   provider: 'Translation provider', providerActive: 'Active', providerFallbacks: 'Fallbacks', providerHint: 'Set AZURE_TRANSLATOR_KEY, GOOGLE_TRANSLATE_API_KEY or DEEPL_API_KEY on the server to switch to an official API.',
@@ -85,7 +85,7 @@ const ru: Dict = {
   searchVocab: 'Поиск по словарю', emptyVocab: 'Словарь пока пуст.', emptyVocabHint: 'Откройте новость, нажмите на слово и выберите «В словарь».', delete: 'Удалить', fromArticle: 'Из',
   words: 'слов',
   savedTitle: 'Закладки', savedSubtitle: 'Сохранённые новости', emptySaved: 'Закладок пока нет.', emptySavedHint: 'Нажмите на значок закладки у любой новости.',
-  settingsTitle: 'Настройки', interfaceLanguage: 'Язык интерфейса', refreshNow: 'Обновить RSS сейчас', autoRefresh: 'Автообновление', every: 'каждые', minutes: 'мин',
+  settingsTitle: 'Настройки', interfaceLanguage: 'Язык интерфейса', speechSpeed: 'Скорость озвучки', speechHebrew: 'Иврит', speechEnglish: 'Английский', speechDefault: 'по умолчанию', speechSpeedHint: 'Для отдельных фраз и для «Слушать статью». 100% — обычная скорость.', refreshNow: 'Обновить RSS сейчас', autoRefresh: 'Автообновление', every: 'каждые', minutes: 'мин',
   lastRefresh: 'Последнее обновление', nextRefresh: 'Следующее', never: 'ещё не было', cache: 'Кэш и хранилище', cachedTranslations: 'Переводов в кэше',
   wordsLabel: 'слов', sentencesLabel: 'предложений', articlesLabel: 'Новостей в базе', fullTextCached: 'Полных текстов в кэше', vocabCount: 'Записей в словаре', bookmarksCount: 'Закладок',
   provider: 'Сервис перевода', providerActive: 'Активный', providerFallbacks: 'Резервные', providerHint: 'Чтобы перейти на официальный API, задайте на сервере AZURE_TRANSLATOR_KEY, GOOGLE_TRANSLATE_API_KEY или DEEPL_API_KEY.',

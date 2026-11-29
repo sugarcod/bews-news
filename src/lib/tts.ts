@@ -10,51 +10,91 @@ import { useSyncExternalStore } from 'react';
 export type SpeakLang = 'en' | 'he';
 export type SpeakState = 'idle' | 'loading' | 'playing';
 
-const CACHE_NAME = 'bews-tts-v1';
-const memory = new Map<string, Blob>();
+const CACHE_NAME = 'bews-tts-v2'; // v2: cache key includes the speaking rate
+const memory = new Map<string, TtsClip>();
 const MAX_MEMORY = 120;
+interface TtsClip { blob: Blob; applied: boolean }
+
+// ---------------------------------------------------------------- speaking rate (% of normal)
+export const RATE_OPTIONS: Record<SpeakLang, number[]> = { he: [60, 75, 90, 100], en: [75, 90, 100, 110] };
+export const DEFAULT_RATES: Record<SpeakLang, number> = { he: 75, en: 100 };
+const RATE_KEY = 'bews.ttsRate';
+let rates: Record<SpeakLang, number> = (() => {
+  try {
+    const v = JSON.parse(localStorage.getItem(RATE_KEY) || '{}') as Partial<Record<SpeakLang, number>>;
+    const ok = (l: SpeakLang) => (typeof v[l] === 'number' && v[l]! >= 50 && v[l]! <= 150 ? v[l]! : DEFAULT_RATES[l]);
+    return { he: ok('he'), en: ok('en') };
+  } catch {
+    return { ...DEFAULT_RATES };
+  }
+})();
+const rateListeners = new Set<() => void>();
+export const getRate = (lang: SpeakLang) => rates[lang];
+export function setRate(lang: SpeakLang, value: number): void {
+  rates = { ...rates, [lang]: value };
+  try { localStorage.setItem(RATE_KEY, JSON.stringify(rates)); } catch { /* private mode */ }
+  rateListeners.forEach((l) => l());
+}
+export function useRates(): Record<SpeakLang, number> {
+  return useSyncExternalStore((cb) => { rateListeners.add(cb); return () => rateListeners.delete(cb); }, () => rates);
+}
 
 const normalize = (text: string) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 export const ttsKey = (lang: SpeakLang, text: string) => `${lang}|${normalize(text).toLowerCase()}`;
-const cacheUrl = (lang: SpeakLang, text: string) => `/__tts-cache/${lang}/${encodeURIComponent(normalize(text).toLowerCase())}`;
+const audioKey = (lang: SpeakLang, text: string, rate: number) => `${rate}|${ttsKey(lang, text)}`;
+const cacheUrl = (lang: SpeakLang, text: string, rate: number) => `/__tts-cache/${lang}/${rate}/${encodeURIComponent(normalize(text).toLowerCase())}`;
 const hasCacheApi = () => typeof caches !== 'undefined' && window.isSecureContext;
+if (hasCacheApi()) void caches.delete('bews-tts-v1').catch(() => {});
 
-async function cachedBlob(lang: SpeakLang, text: string): Promise<Blob | null> {
-  const k = ttsKey(lang, text);
+async function cachedAudio(lang: SpeakLang, text: string, rate: number): Promise<TtsClip | null> {
+  const k = audioKey(lang, text, rate);
   const m = memory.get(k);
   if (m) return m;
   if (!hasCacheApi()) return null;
   try {
-    const hit = await (await caches.open(CACHE_NAME)).match(cacheUrl(lang, text));
+    const hit = await (await caches.open(CACHE_NAME)).match(cacheUrl(lang, text, rate));
     if (!hit) return null;
-    const blob = await hit.blob();
-    remember(k, blob);
-    return blob;
+    const a = { blob: await hit.blob(), applied: hit.headers.get('X-TTS-Rate-Applied') !== '0' };
+    remember(k, a);
+    return a;
   } catch {
     return null;
   }
 }
-function remember(k: string, blob: Blob) {
-  memory.set(k, blob);
+function remember(k: string, a: TtsClip) {
+  memory.set(k, a);
   if (memory.size > MAX_MEMORY) memory.delete(memory.keys().next().value!);
 }
-async function store(lang: SpeakLang, text: string, blob: Blob) {
-  remember(ttsKey(lang, text), blob);
+async function store(lang: SpeakLang, text: string, rate: number, a: TtsClip) {
+  remember(audioKey(lang, text, rate), a);
   if (!hasCacheApi()) return;
   try {
-    await (await caches.open(CACHE_NAME)).put(cacheUrl(lang, text), new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } }));
+    await (await caches.open(CACHE_NAME)).put(cacheUrl(lang, text, rate), new Response(a.blob, { headers: { 'Content-Type': 'audio/mpeg', 'X-TTS-Rate-Applied': a.applied ? '1' : '0' } }));
   } catch { /* quota / private mode — memory cache still works */ }
 }
 
-async function fetchAudio(lang: SpeakLang, text: string, signal: AbortSignal): Promise<Blob> {
-  const hit = await cachedBlob(lang, text);
-  if (hit) return hit;
-  const res = await fetch(`/api/tts?${new URLSearchParams({ lang, text: normalize(text) })}`, { signal });
+/** MP3 at the user's rate. `applied` = false when the provider ignored the rate (Google), so the player must speed-adjust. */
+async function fetchAudio(lang: SpeakLang, text: string, signal: AbortSignal): Promise<TtsClip & { rate: number }> {
+  const rate = getRate(lang);
+  const hit = await cachedAudio(lang, text, rate);
+  if (hit) return { ...hit, rate };
+  const res = await fetch(`/api/tts?${new URLSearchParams({ lang, text: normalize(text), rate: String(rate) })}`, { signal });
   if (!res.ok || !/audio/.test(res.headers.get('content-type') || '')) throw new Error(`tts HTTP ${res.status}`);
   const blob = await res.blob();
   if (blob.size < 200) throw new Error('tts: empty audio');
-  void store(lang, text, blob);
-  return blob;
+  const a = { blob, applied: res.headers.get('X-TTS-Rate-Applied') !== '0' };
+  void store(lang, text, rate, a);
+  return { ...a, rate };
+}
+
+/** Load a fetched clip into the element and apply client-side speed when the server couldn't. */
+function loadInto(el: HTMLAudioElement, a: TtsClip & { rate: number }): void {
+  objectUrl = URL.createObjectURL(a.blob);
+  el.src = objectUrl;
+  const r = a.applied ? 1 : a.rate / 100;
+  el.preservesPitch = true;
+  el.defaultPlaybackRate = r;
+  el.playbackRate = r;
 }
 
 // ---------------------------------------------------------------- single global player
@@ -89,7 +129,7 @@ function browserUtterance(text: string, lang: SpeakLang): SpeechSynthesisUtteran
   u.lang = lang === 'he' ? 'he-IL' : 'en-US';
   const voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang === 'he' ? 'he' : 'en-us'));
   if (voice) u.voice = voice;
-  u.rate = 0.95;
+  u.rate = getRate(lang) / 100;
   return u;
 }
 
@@ -99,7 +139,7 @@ function speakWithBrowser(text: string, lang: SpeakLang, key: string, my: number
   u.lang = lang === 'he' ? 'he-IL' : 'en-US';
   const voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang === 'he' ? 'he' : 'en-us'));
   if (voice) u.voice = voice;
-  u.rate = 0.95;
+  u.rate = getRate(lang) / 100;
   u.onend = u.onerror = () => { if (token === my) emit('', 'idle'); };
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
@@ -123,10 +163,9 @@ export function toggleSpeak(text: string, lang: SpeakLang): void {
   emit(key, 'loading');
   abort = new AbortController();
   fetchAudio(lang, text, abort.signal)
-    .then(async (blob) => {
+    .then(async (a) => {
       if (token !== my) return;
-      objectUrl = URL.createObjectURL(blob);
-      el.src = objectUrl;
+      loadInto(el, a);
       el.onended = () => { if (token === my) stopSpeaking(); };
       el.onerror = () => { if (token === my && !speakWithBrowser(text, lang, key, my)) emit('', 'idle'); };
       await el.play();
@@ -188,10 +227,9 @@ function playSeqIndex(i: number) {
   const el = audio;
   abort = new AbortController();
   fetchAudio(item.lang, item.text, abort.signal)
-    .then(async (blob) => {
+    .then(async (a) => {
       if (token !== my) return;
-      objectUrl = URL.createObjectURL(blob);
-      el.src = objectUrl;
+      loadInto(el, a);
       el.onended = next;
       el.onerror = next;
       seqViaBrowser = false;
