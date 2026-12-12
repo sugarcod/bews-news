@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "updatedAt": 1797047674381,
+  "durationMs": 18865,
+  "counts": {
+    "all": 11774,
+    "en": 4757,
+    "he": 7017,
+    "extracted": 4370
+  },
+  "sources": [
+    {
+      "id": "toi",
+      "count": 0,
+      "fetchedAt": 1797047674381,
+      "error": "HTTP 403"
+    },
+    {
+      "id": "ynetnews",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "jpost",
+      "count": 26,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "globes-en",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "haaretz-en",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "jns",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "almonitor",
+      "count": 13,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "bbc-world",
+      "count": 28,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "bbc-business",
+      "count": 39,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "bbc-health",
+      "count": 36,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "guardian-world",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "aljazeera",
+      "count": 25,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "dw-en",
+      "count": 12,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "techcrunch",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "ars",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "ynet",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "maariv",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "srugim",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "geektime",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "globes-he",
+      "count": 15,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "kan",
+      "count": 10,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "n12",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "walla",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "haaretz-he",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "themarker",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "ynet-health",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "kikar",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "israelhayom",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "aeon",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "psyche",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "bigthink",
+      "count": 10,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "bbc-science",
+      "count": 34,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "mongabay",
+      "count": 32,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "marginalian",
+      "count": 20,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "nieman",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "atlas",
+      "count": 27,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "guardian-food",
+      "count": 31,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "ynet-culture",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "ynet-pnai",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "walla-food",
+      "count": 30,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "haaretz-culture",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "haaretz-books",
+      "count": 18,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "haaretz-science",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "hamakom",
+      "count": 10,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "alaxon",
+      "count": 12,
+      "fetchedAt": 1797047674381,
+      "error": null
+    },
+    {
+      "id": "zavit",
+      "count": 40,
+      "fetchedAt": 1797047674381,
+      "error": null
+    }
+  ]
+}
